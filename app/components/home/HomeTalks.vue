@@ -14,19 +14,21 @@ const selected = ref<(typeof events.value)[number] | null>(null)
 const playing = ref(false)
 const player = ref<HTMLElement>()
 
+const dateLabel = (date: string) => formatPostDate(date + 'T12:00:00', locale.value)
+
 const current = computed(() => {
   const e = selected.value
   if (e?.videoId) {
     return {
       id: e.videoId,
       title: e.title[lang.value],
-      eyebrow: `${formatPostDate(`${e.date}T12:00:00`, locale.value)} · ${e.role[lang.value]}`,
+      eyebrow: [dateLabel(e.date), e.role[lang.value]].join(' · '),
     }
   }
   return {
     id: featuredTalk.youtubeId,
     title: featuredTalk.title,
-    eyebrow: `${t('home.latestTalk')} · ${formatPostDate(`${featuredTalk.date}T12:00:00`, locale.value)} · ${featuredTalk.kind}`,
+    eyebrow: [t('home.latestTalk'), dateLabel(featuredTalk.date), featuredTalk.kind].join(' · '),
   }
 })
 

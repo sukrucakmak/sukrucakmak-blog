@@ -42,11 +42,17 @@ function onClick(e: MouseEvent) {
   }
 }
 
-onMounted(markActive)
+// Delegated listener: table links are real <a> elements, so Enter on a
+// focused link fires this click too (keyboard users are covered).
+onMounted(() => {
+  markActive()
+  root.value?.addEventListener('click', onClick)
+})
+onBeforeUnmount(() => root.value?.removeEventListener('click', onClick))
 </script>
 
 <template>
-  <div ref="root" class="event-videos" @click="onClick">
+  <div ref="root" class="event-videos">
     <div class="list">
       <slot />
     </div>

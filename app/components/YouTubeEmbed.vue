@@ -52,8 +52,11 @@ iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   color: #fff;
   text-align: left;
 }
-.poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s, opacity .3s; }
-.poster:hover img { transform: scale(1.03); }
+.poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (prefers-reduced-motion: no-preference) {
+  .poster img { transition: transform .4s, opacity .3s; }
+  .poster:hover img { transform: scale(1.03); }
+}
 .play {
   position: absolute;
   top: 50%;
