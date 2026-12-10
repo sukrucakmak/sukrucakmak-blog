@@ -1,12 +1,17 @@
 <script setup lang="ts">
 // Lightweight in-page YouTube player: shows the thumbnail until played,
-// then swaps in a youtube-nocookie iframe in the same 16:9 box. Changing
-// videoId while playing switches the iframe to the new video.
+// then swaps in a YouTube iframe in the same 16:9 box. Changing videoId
+// while playing switches the iframe to the new video.
+//
+// Uses www.youtube.com/embed, not youtube-nocookie: when YouTube asks
+// "Sign in to confirm you're not a bot" (it does for some networks even on
+// youtube.com), only the regular embed sees the viewer's YouTube sign-in
+// and lets them play. Consumers also show a "Watch on YouTube" link.
 const props = defineProps<{ videoId: string, title: string }>()
 const playing = defineModel<boolean>('playing', { default: false })
 const { t } = useI18n()
 
-const src = computed(() => `https://www.youtube-nocookie.com/embed/${props.videoId}?autoplay=1&rel=0`)
+const src = computed(() => `https://www.youtube.com/embed/${props.videoId}?autoplay=1&rel=0&playsinline=1`)
 </script>
 
 <template>

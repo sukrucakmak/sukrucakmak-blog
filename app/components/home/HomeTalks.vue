@@ -45,13 +45,18 @@ function play(e: (typeof events.value)[number]) {
 
 <template>
   <div class="talks">
-    <div ref="player" class="video">
-      <YouTubeEmbed v-model:playing="playing" :video-id="current.id" :title="current.title">
-        <span class="vt">
-          <span class="eyebrow">{{ current.eyebrow }}</span>
-          <span class="vtitle">{{ current.title }}</span>
-        </span>
-      </YouTubeEmbed>
+    <div ref="player">
+      <div class="video">
+        <YouTubeEmbed v-model:playing="playing" :video-id="current.id" :title="current.title">
+          <span class="vt">
+            <span class="eyebrow">{{ current.eyebrow }}</span>
+            <span class="vtitle">{{ current.title }}</span>
+          </span>
+        </YouTubeEmbed>
+      </div>
+      <ULink :to="`https://www.youtube.com/watch?v=${current.id}`" target="_blank" class="yt-link">
+        {{ t('video.watchOnYoutube') }} <UIcon name="i-lucide-external-link" class="size-3.5" />
+      </ULink>
     </div>
     <div>
       <div v-for="e in events" :key="e.date" class="e" :class="{ active: e.videoId === current.id }">
@@ -92,6 +97,16 @@ function play(e: (typeof events.value)[number]) {
 }
 .video :deep(.poster img) { opacity: .35; }
 .video :deep(.poster:hover img) { opacity: .6; }
+.yt-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ui-text-muted);
+}
+.yt-link:hover { color: var(--ui-primary); }
 .vt {
   position: absolute;
   inset: 0;
