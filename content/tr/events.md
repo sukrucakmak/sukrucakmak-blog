@@ -8,17 +8,17 @@ Konuşmacı, panelist veya organizatör olarak katıldığım etkinlikler ve mev
 
 ## Son Etkinlik
 
-### Oobeya & Sonar — From AI-Generated Code to Trusted Code (7 Ekim 2026)
+### Engineering Management Series #2 — Mühendislikte Yapay Zekâyı Ölçeklendirmek (9 Aralık 2026)
 
-Oobeya & Sonar webinarı — AI ile üretilen kodun kalitesi, güvenilirliği ve mühendislik görünürlüğü üzerine (İngilizce).
+Tech in Cube, İstanbul'da yazılım mühendisliği liderleriyle yapay zekâyı SDLC genelinde ölçeklendirme deneyimlerini paylaştığımız etkinlik; açılış konuşmasını yaptım. Aşağıda etkinliğin özet videosu var.
 
-<div style="position:relative;width:100%;padding-top:56.25%;margin:1rem 0;"><iframe src="https://www.youtube.com/embed/Gb2r1uot7ew" title="Oobeya & Sonar — From AI-Generated Code to Trusted Code" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allowfullscreen></iframe></div>
+<div style="position:relative;width:100%;padding-top:56.25%;margin:1rem 0;"><iframe src="https://www.youtube.com/embed/wSzXQEnPUg8" title="Engineering Management Series #2 — Scaling AI in Engineering Organizations" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allowfullscreen></iframe></div>
 
 ## Tüm Etkinlikler
 
 | Tarih | Etkinlik | Rol | Kayıt |
 |---|---|---|---|
-| 9 Aralık 2026 | [Engineering Management Series #2 — Mühendislikte Yapay Zekâyı Ölçeklendirmek: Sahadan Deneyimler — Tech in Cube, İstanbul](https://oobeya.io/events/engineering-management-series-2-scaling-ai) | Açılış konuşması | [Özet video](https://oobeya.io/assets/img/events/engineering-management-series-2/series-2-recap.mp4) |
+| 9 Aralık 2026 | [Engineering Management Series #2 — Mühendislikte Yapay Zekâyı Ölçeklendirmek: Sahadan Deneyimler — Tech in Cube, İstanbul](https://oobeya.io/events/engineering-management-series-2-scaling-ai) | Açılış konuşması | [Özet video](https://www.youtube.com/watch?v=wSzXQEnPUg8) |
 | 8 Ekim 2026 | [Akbank Teknoloji — Pulse: Agility and Quality Day — Yapay Zekâ Çağında Yazılım Verimliliği](https://www.linkedin.com/posts/akbankteknoloji_akbankteknolojininfark%C4%B1-activity-7518676713883598848-4F5G) | Konuşmacı | — |
 | 7 Ekim 2026 | [Oobeya & Sonar — From AI-Generated Code to Trusted Code](https://oobeya.io/events/sonarqube-server-2026-5-ai-coding-workflow) | Konuşmacı | [Video](https://www.youtube.com/watch?v=Gb2r1uot7ew) |
 | 8 Temmuz 2026 | [Blamely by Oobeya Lansmanı](https://oobeya.io/events/ai-coding-attribution-blamely-oobeya) | Konuşmacı | [Video](https://www.youtube.com/watch?v=OifkmwXWoog) |
