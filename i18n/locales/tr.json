@@ -75,6 +75,11 @@
   "footer": {
     "builtWith": "Nuxt ve Nuxt Content ile geliştirildi"
   },
+  "video": {
+    "play": "Videoyu oynat: {title}",
+    "nowPlaying": "Şimdi oynatılıyor",
+    "hint": "Tablodan bir video seçin; burada oynatılır."
+  },
   "error": {
     "notFoundTitle": "404 — Sayfa bulunamadı",
     "notFoundDescription": "Aradığınız sayfa taşınmış, silinmiş ya da hiç var olmamış olabilir.",

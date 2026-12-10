@@ -2,28 +2,59 @@
 const { t, locale } = useI18n()
 const lang = computed(() => (locale.value === 'tr' ? 'tr' : 'en'))
 
-const featuredDate = computed(() => formatPostDate(`${featuredTalk.date}T12:00:00`, locale.value))
-const events = computed(() => recentEvents.map(e => ({ ...e, ...eventDateParts(e.date, locale.value) })))
+const events = computed(() => recentEvents.map(e => ({
+  ...e,
+  ...eventDateParts(e.date, locale.value),
+  videoId: youtubeId(e.video),
+})))
+
+// The player starts on the featured talk; an event's "Video" button loads
+// that event's video into the same player and starts it in place.
+const selected = ref<(typeof events.value)[number] | null>(null)
+const playing = ref(false)
+const player = ref<HTMLElement>()
+
+const dateLabel = (date: string) => formatPostDate(date + 'T12:00:00', locale.value)
+
+const current = computed(() => {
+  const e = selected.value
+  if (e?.videoId) {
+    return {
+      id: e.videoId,
+      title: e.title[lang.value],
+      eyebrow: [dateLabel(e.date), e.role[lang.value]].join(' · '),
+    }
+  }
+  return {
+    id: featuredTalk.youtubeId,
+    title: featuredTalk.title,
+    eyebrow: [t('home.latestTalk'), dateLabel(featuredTalk.date), featuredTalk.kind].join(' · '),
+  }
+})
+
+function play(e: (typeof events.value)[number]) {
+  selected.value = e
+  playing.value = true
+  // On narrow screens the player sits above the list: bring it into view.
+  const rect = player.value?.getBoundingClientRect()
+  if (rect && (rect.top < 0 || rect.bottom > window.innerHeight)) {
+    player.value?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  }
+}
 </script>
 
 <template>
   <div class="talks">
-    <a
-      class="video"
-      :data-video-title="featuredTalk.title"
-      :href="`https://www.youtube.com/watch?v=${featuredTalk.youtubeId}`"
-      target="_blank"
-      rel="noopener"
-    >
-      <img :src="`https://i.ytimg.com/vi/${featuredTalk.youtubeId}/hqdefault.jpg`" alt="" loading="lazy">
-      <span class="play"><UIcon name="i-lucide-play" class="size-7 fill-current" /></span>
-      <div class="vt">
-        <div class="eyebrow">{{ t('home.latestTalk') }} · {{ featuredDate }} · <span lang="en">{{ featuredTalk.kind }}</span></div>
-        <h3>{{ featuredTalk.title }}</h3>
-      </div>
-    </a>
+    <div ref="player" class="video">
+      <YouTubeEmbed v-model:playing="playing" :video-id="current.id" :title="current.title">
+        <span class="vt">
+          <span class="eyebrow">{{ current.eyebrow }}</span>
+          <span class="vtitle">{{ current.title }}</span>
+        </span>
+      </YouTubeEmbed>
+    </div>
     <div>
-      <div v-for="e in events" :key="e.date" class="e" :data-video-title="e.title[lang]">
+      <div v-for="e in events" :key="e.date" class="e" :class="{ active: e.videoId === current.id }">
         <div class="cal">
           <b>{{ e.day }}</b><small>{{ e.month }}</small>
         </div>
@@ -34,7 +65,16 @@ const events = computed(() => recentEvents.map(e => ({ ...e, ...eventDateParts(e
           </h4>
           <div class="role">{{ e.role[lang] }}</div>
         </div>
-        <ULink v-if="e.video" :to="e.video" target="_blank" class="vbtn">
+        <button
+          v-if="e.videoId"
+          type="button"
+          class="vbtn"
+          :aria-label="t('video.play', { title: e.title[lang] })"
+          @click="play(e)"
+        >
+          <UIcon name="i-lucide-play" class="size-3" /> {{ t('home.video') }}
+        </button>
+        <ULink v-else-if="e.video" :to="e.video" target="_blank" class="vbtn">
           <UIcon name="i-lucide-play" class="size-3" /> {{ t('home.video') }}
         </ULink>
         <span v-else />
@@ -44,50 +84,32 @@ const events = computed(() => recentEvents.map(e => ({ ...e, ...eventDateParts(e
 </template>
 
 <style scoped>
-.talks { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; }
+.talks { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: start; }
 .video {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  aspect-ratio: 16 / 9;
-  padding: 26px;
   overflow: hidden;
   border-radius: 16px;
   background: #141823;
-  color: #fff;
 }
-.video img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .35; transition: opacity .3s, transform .4s; }
-.video::before {
-  content: "";
+.video :deep(.poster img) { opacity: .35; }
+.video :deep(.poster:hover img) { opacity: .6; }
+.vt {
   position: absolute;
   inset: 0;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 26px;
   background: linear-gradient(180deg, rgba(20, 24, 35, .1) 30%, rgba(20, 24, 35, .92) 100%), radial-gradient(80% 90% at 85% 10%, rgba(91, 140, 255, .35), transparent 60%);
 }
-.video:hover img { opacity: .6; transform: scale(1.03); }
-.play {
-  position: absolute;
-  top: 44%;
-  left: 50%;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 74px;
-  height: 74px;
-  border-radius: 50%;
-  background: var(--ui-primary);
-  box-shadow: 0 0 0 12px color-mix(in oklab, var(--ui-primary) 25%, transparent);
-  transform: translate(-50%, -50%);
-}
-.vt { position: relative; z-index: 2; }
 .eyebrow {
+  display: block;
   font: 600 12px/1.4 "JetBrains Mono", ui-monospace, monospace;
   letter-spacing: .16em;
   text-transform: uppercase;
   color: #a8b4d6;
 }
-.video h3 { max-width: 520px; margin-top: 10px; font-size: 24px; font-weight: 700; line-height: 1.25; letter-spacing: -.02em; }
+.vtitle { display: block; max-width: 520px; margin-top: 10px; font-size: 24px; font-weight: 700; line-height: 1.25; letter-spacing: -.02em; }
 .e {
   display: grid;
   grid-template-columns: 64px 1fr auto;
@@ -114,15 +136,16 @@ h4 { font-size: 15.5px; font-weight: 600; line-height: 1.35; color: var(--ui-tex
   line-height: 1;
   white-space: nowrap;
   color: var(--ui-primary);
+  cursor: pointer;
 }
-.vbtn:hover { border-color: var(--ui-primary); }
+.vbtn:hover, .e.active .vbtn { border-color: var(--ui-primary); }
+.e.active .vbtn { background: var(--ui-primary); color: var(--ui-bg); }
 @media (max-width: 1000px) {
   .talks { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
-  .video { padding: 18px; }
-  .video h3 { font-size: 18px; }
-  .play { width: 56px; height: 56px; }
+  .vt { padding: 18px; }
+  .vtitle { font-size: 18px; }
   .e { grid-template-columns: 56px 1fr; }
   .vbtn { grid-column: 2; justify-self: start; }
 }
