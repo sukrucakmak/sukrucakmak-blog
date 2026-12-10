@@ -23,8 +23,12 @@ jobs:
           node-version: 24
           cache: npm
 
+      # Skip dependency lifecycle scripts, then build only the one native
+      # module the site needs (better-sqlite3, used by Nuxt Content).
       - name: Install dependencies
-        run: npm ci --legacy-peer-deps
+        run: |
+          npm ci --legacy-peer-deps --ignore-scripts
+          npm rebuild better-sqlite3
 
       - name: Generate static site
         run: npm run generate
