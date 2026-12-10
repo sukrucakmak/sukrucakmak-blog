@@ -24,8 +24,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
 
   // Declared counterpart wins; otherwise fall back to the other locale's
   // section index so the switcher never links to a 404.
-  const fallback = stem.startsWith('/blog/')
-    ? (locale === 'tr' ? '/en/blog' : '/blog')
-    : (locale === 'tr' ? '/en' : '/')
+  const otherRoot = locale === 'tr' ? '/en' : ''
+  const fallback = stem.startsWith('/blog/') ? `${otherRoot}/blog` : otherRoot || '/'
   alternate.value = doc?.translation ?? fallback
 })
