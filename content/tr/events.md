@@ -18,6 +18,7 @@ Oobeya & Sonar webinarı — AI ile üretilen kodun kalitesi, güvenilirliği ve
 
 | Tarih | Etkinlik | Rol | Kayıt |
 |---|---|---|---|
+| 9 Aralık 2026 | [Engineering Management Series #2 — Mühendislikte Yapay Zekâyı Ölçeklendirmek: Sahadan Deneyimler — Tech in Cube, İstanbul](https://oobeya.io/events/engineering-management-series-2-scaling-ai) | Açılış konuşması | — |
 | 8 Ekim 2026 | [Akbank Teknoloji — Pulse: Agility and Quality Day — Yapay Zekâ Çağında Yazılım Verimliliği](https://www.linkedin.com/posts/akbankteknoloji_akbankteknolojininfark%C4%B1-activity-7518676713883598848-4F5G) | Konuşmacı | — |
 | 7 Ekim 2026 | [Oobeya & Sonar — From AI-Generated Code to Trusted Code](https://oobeya.io/events/sonarqube-server-2026-5-ai-coding-workflow) | Konuşmacı | [Video](https://www.youtube.com/watch?v=Gb2r1uot7ew) |
 | 8 Temmuz 2026 | [Blamely by Oobeya Lansmanı](https://oobeya.io/events/ai-coding-attribution-blamely-oobeya) | Konuşmacı | [Video](https://www.youtube.com/watch?v=OifkmwXWoog) |

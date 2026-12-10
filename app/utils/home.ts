@@ -19,6 +19,15 @@ export const featuredTalk = {
 
 export const recentEvents: HomeEvent[] = [
   {
+    date: '2026-12-09',
+    title: {
+      tr: 'Engineering Management Series #2 — Mühendislikte yapay zekâyı ölçeklendirmek',
+      en: 'Engineering Management Series #2 — Scaling AI in engineering organizations',
+    },
+    role: { tr: 'Açılış konuşması', en: 'Opening talk' },
+    url: 'https://oobeya.io/events/engineering-management-series-2-scaling-ai',
+  },
+  {
     date: '2026-10-08',
     title: {
       tr: 'Akbank Teknoloji Pulse — Yapay zekâ çağında yazılım verimliliği',
