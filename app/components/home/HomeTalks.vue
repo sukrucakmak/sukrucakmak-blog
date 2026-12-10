@@ -10,6 +10,7 @@ const events = computed(() => recentEvents.map(e => ({ ...e, ...eventDateParts(e
   <div class="talks">
     <a
       class="video"
+      :data-video-title="featuredTalk.title"
       :href="`https://www.youtube.com/watch?v=${featuredTalk.youtubeId}`"
       target="_blank"
       rel="noopener"
@@ -22,7 +23,7 @@ const events = computed(() => recentEvents.map(e => ({ ...e, ...eventDateParts(e
       </div>
     </a>
     <div>
-      <div v-for="e in events" :key="e.date" class="e">
+      <div v-for="e in events" :key="e.date" class="e" :data-video-title="e.title[lang]">
         <div class="cal">
           <b>{{ e.day }}</b><small>{{ e.month }}</small>
         </div>
