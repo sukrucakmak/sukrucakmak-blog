@@ -7,23 +7,28 @@ import { scheduledPosts } from './scheduled-posts'
 // beyond page 1 get no index.html and 404 on refresh. Enumerate every
 // content file so all routes are prerendered.
 function contentRoutes(): string[] {
-  const routes: string[] = []
   const scheduled = new Set(scheduledPosts())
-  for (const loc of ['tr', 'en'] as const) {
+  return (['tr', 'en'] as const).flatMap((loc) => {
     const prefix = loc === 'en' ? '/en' : ''
     const dir = fileURLToPath(new URL(`./content/${loc}`, import.meta.url))
-    try {
-      for (const entry of readdirSync(dir, { withFileTypes: true })) {
-        if (entry.isFile() && entry.name.endsWith('.md'))
-          routes.push(`${prefix}/${entry.name.slice(0, -3)}`)
-      }
-      for (const entry of readdirSync(`${dir}/blog`)) {
-        if (entry.endsWith('.md') && !scheduled.has(`${loc}/blog/${entry}`))
-          routes.push(`${prefix}/blog/${entry.slice(0, -3)}`)
-      }
-    } catch { /* content dir missing — let the crawler do its best */ }
+    const pages = markdownStems(dir).map(stem => `${prefix}/${stem}`)
+    const posts = markdownStems(`${dir}/blog`, file => !scheduled.has(`${loc}/blog/${file}`))
+      .map(stem => `${prefix}/blog/${stem}`)
+    return [...pages, ...posts]
+  })
+}
+
+// Names (without .md) of the markdown files directly inside `dir` that pass
+// `keep`; empty when the directory is missing — the crawler does its best.
+function markdownStems(dir: string, keep: (file: string) => boolean = () => true): string[] {
+  try {
+    return readdirSync(dir, { withFileTypes: true })
+      .filter(entry => entry.isFile() && entry.name.endsWith('.md') && keep(entry.name))
+      .map(entry => entry.name.slice(0, -3))
   }
-  return routes
+  catch {
+    return []
+  }
 }
 
 export default defineNuxtConfig({
