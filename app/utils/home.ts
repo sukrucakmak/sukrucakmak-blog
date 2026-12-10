@@ -11,13 +11,23 @@ export interface HomeEvent {
 }
 
 export const featuredTalk = {
-  date: '2026-10-07',
-  title: 'Oobeya & Sonar — From AI-Generated Code to Trusted Code',
-  kind: 'Webinar',
-  youtubeId: 'Gb2r1uot7ew',
+  date: '2026-12-09',
+  title: 'Engineering Management Series #2 — Scaling AI in Engineering Organizations',
+  kind: 'Highlights',
+  youtubeId: 'wSzXQEnPUg8',
 }
 
 export const recentEvents: HomeEvent[] = [
+  {
+    date: '2026-12-09',
+    title: {
+      tr: 'Engineering Management Series #2 — Mühendislikte yapay zekâyı ölçeklendirmek',
+      en: 'Engineering Management Series #2 — Scaling AI in engineering organizations',
+    },
+    role: { tr: 'Açılış konuşması', en: 'Opening talk' },
+    url: 'https://oobeya.io/events/engineering-management-series-2-scaling-ai',
+    video: 'https://www.youtube.com/watch?v=wSzXQEnPUg8',
+  },
   {
     date: '2026-10-08',
     title: {

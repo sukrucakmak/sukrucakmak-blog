@@ -8,16 +8,17 @@ Events I joined as a speaker, panelist, or organizer, with available video recor
 
 ## Latest Event
 
-### Oobeya & Sonar — From AI-Generated Code to Trusted Code (October 7, 2026)
+### Engineering Management Series #2 — Scaling AI in Engineering Organizations (December 9, 2026)
 
-Oobeya & Sonar webinar — on the quality and trustworthiness of AI-generated code and engineering visibility (English).
+An experience-sharing event for software engineering leaders on scaling AI across the SDLC, at Tech in Cube, Istanbul, where I gave the opening talk. Below is the event's highlights video (talks in Turkish, English subtitles).
 
-<div style="position:relative;width:100%;padding-top:56.25%;margin:1rem 0;"><iframe src="https://www.youtube.com/embed/Gb2r1uot7ew" title="Oobeya & Sonar — From AI-Generated Code to Trusted Code" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allowfullscreen></iframe></div>
+<div style="position:relative;width:100%;padding-top:56.25%;margin:1rem 0;"><iframe src="https://www.youtube.com/embed/wSzXQEnPUg8" title="Engineering Management Series #2 — Scaling AI in Engineering Organizations" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allowfullscreen></iframe></div>
 
 ## All Events
 
 | Date | Event | Role | Recording |
 |---|---|---|---|
+| December 9, 2026 | [Engineering Management Series #2 — Scaling AI in Engineering Organizations: Lessons from the Field — Tech in Cube, Istanbul](https://oobeya.io/events/engineering-management-series-2-scaling-ai) | Opening talk | [Highlights video](https://www.youtube.com/watch?v=wSzXQEnPUg8) |
 | October 8, 2026 | [Akbank Teknoloji — Pulse: Agility and Quality Day — Software Productivity in the AI Era](https://www.linkedin.com/posts/akbankteknoloji_akbankteknolojininfark%C4%B1-activity-7518676713883598848-4F5G) | Speaker | — |
 | October 7, 2026 | [Oobeya & Sonar — From AI-Generated Code to Trusted Code](https://oobeya.io/events/sonarqube-server-2026-5-ai-coding-workflow) | Speaker | [Video](https://www.youtube.com/watch?v=Gb2r1uot7ew) |
 | July 8, 2026 | [Blamely by Oobeya Launch](https://oobeya.io/events/ai-coding-attribution-blamely-oobeya) | Speaker | [Video](https://www.youtube.com/watch?v=OifkmwXWoog) |
