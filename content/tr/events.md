@@ -6,16 +6,9 @@ translation: /en/events
 
 Konuşmacı, panelist veya organizatör olarak katıldığım etkinlikler ve mevcut video kayıtları.
 
-## Son Etkinlik
-
-### Engineering Management Series #2 — Mühendislikte Yapay Zekâyı Ölçeklendirmek (9 Aralık 2026)
-
-Tech in Cube, İstanbul'da yazılım mühendisliği liderleriyle yapay zekâyı SDLC genelinde ölçeklendirme deneyimlerini paylaştığımız etkinlik; açılış konuşmasını yaptım. Aşağıda etkinliğin özet videosu var.
-
-<div style="position:relative;width:100%;padding-top:56.25%;margin:1rem 0;"><iframe src="https://www.youtube.com/embed/wSzXQEnPUg8" title="Engineering Management Series #2 — Scaling AI in Engineering Organizations" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allowfullscreen></iframe></div>
-
 ## Tüm Etkinlikler
 
+::event-videos{video="wSzXQEnPUg8" title="Engineering Management Series #2 — Mühendislikte Yapay Zekâyı Ölçeklendirmek: Sahadan Deneyimler — Tech in Cube, İstanbul" meta="9 Aralık 2026 · Açılış konuşması"}
 | Tarih | Etkinlik | Rol | Kayıt |
 |---|---|---|---|
 | 9 Aralık 2026 | [Engineering Management Series #2 — Mühendislikte Yapay Zekâyı Ölçeklendirmek: Sahadan Deneyimler — Tech in Cube, İstanbul](https://oobeya.io/events/engineering-management-series-2-scaling-ai) | Açılış konuşması | [Özet video](https://www.youtube.com/watch?v=wSzXQEnPUg8) |
@@ -32,3 +25,4 @@ Tech in Cube, İstanbul'da yazılım mühendisliği liderleriyle yapay zekâyı 
 | 20 Ağustos 2023 | Dijital Kimlik ve Dijital Para — Teknoloji ve Gelecek programı (Bengütürk TV) | Konuk (Chainerist CTO) | [Video](https://www.youtube.com/watch?v=0W7akNMUdUk) |
 | 8 Ekim 2020 | IDC & Turkcell — Dijital Öncelikli Ekonomilerde Bulut Teknolojileri | Konuşmacı | — |
 | 6 Haziran 2020 | Yeni Dünyada Blockchain — Mekatronik Mühendisleri Derneği | Panelist | [Video](https://www.youtube.com/watch?v=doIxZ8A76VI) |
+::

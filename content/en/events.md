@@ -6,16 +6,9 @@ translation: /events
 
 Events I joined as a speaker, panelist, or organizer, with available video recordings.
 
-## Latest Event
-
-### Engineering Management Series #2 — Scaling AI in Engineering Organizations (December 9, 2026)
-
-An experience-sharing event for software engineering leaders on scaling AI across the SDLC, at Tech in Cube, Istanbul, where I gave the opening talk. Below is the event's highlights video (talks in Turkish, English subtitles).
-
-<div style="position:relative;width:100%;padding-top:56.25%;margin:1rem 0;"><iframe src="https://www.youtube.com/embed/wSzXQEnPUg8" title="Engineering Management Series #2 — Scaling AI in Engineering Organizations" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allowfullscreen></iframe></div>
-
 ## All Events
 
+::event-videos{video="wSzXQEnPUg8" title="Engineering Management Series #2 — Scaling AI in Engineering Organizations: Lessons from the Field — Tech in Cube, Istanbul" meta="December 9, 2026 · Opening talk"}
 | Date | Event | Role | Recording |
 |---|---|---|---|
 | December 9, 2026 | [Engineering Management Series #2 — Scaling AI in Engineering Organizations: Lessons from the Field — Tech in Cube, Istanbul](https://oobeya.io/events/engineering-management-series-2-scaling-ai) | Opening talk | [Highlights video](https://www.youtube.com/watch?v=wSzXQEnPUg8) |
@@ -32,3 +25,4 @@ An experience-sharing event for software engineering leaders on scaling AI acros
 | August 20, 2023 | Digital Identity and Digital Currency — Teknoloji ve Gelecek program (Bengütürk TV) | Guest (Chainerist CTO) | [Video](https://www.youtube.com/watch?v=0W7akNMUdUk) |
 | October 8, 2020 | IDC & Turkcell — Cloud Technologies in Digital-First Economies | Speaker | — |
 | June 6, 2020 | Blockchain in the New World — Mekatronik Mühendisleri Derneği | Panelist | [Video](https://www.youtube.com/watch?v=doIxZ8A76VI) |
+::

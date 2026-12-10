@@ -75,6 +75,11 @@
   "footer": {
     "builtWith": "Built with Nuxt and Nuxt Content"
   },
+  "video": {
+    "play": "Play video: {title}",
+    "nowPlaying": "Now playing",
+    "hint": "Pick a video from the table; it plays right here."
+  },
   "error": {
     "notFoundTitle": "404 — Page not found",
     "notFoundDescription": "The page you are looking for may have been moved, deleted, or never existed.",
