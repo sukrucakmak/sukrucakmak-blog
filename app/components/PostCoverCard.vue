@@ -43,9 +43,12 @@ const tags = computed(() => (props.post.tags ?? []).filter(t => !['rehber', 'gui
   border: 1px solid var(--ui-border);
   border-radius: 16px;
   background: var(--ui-bg);
-  transition: transform .2s, box-shadow .2s;
 }
-.card:hover { transform: translateY(-3px); box-shadow: 0 24px 40px -24px rgba(15, 18, 34, .35); }
+.card:hover { box-shadow: 0 24px 40px -24px rgba(15, 18, 34, .35); }
+@media (prefers-reduced-motion: no-preference) {
+  .card { transition: transform .2s, box-shadow .2s; }
+  .card:hover { transform: translateY(-3px); }
+}
 .cover {
   position: relative;
   display: flex;
