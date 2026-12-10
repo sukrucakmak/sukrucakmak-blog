@@ -18,7 +18,7 @@ Oobeya & Sonar webinar — on the quality and trustworthiness of AI-generated co
 
 | Date | Event | Role | Recording |
 |---|---|---|---|
-| December 9, 2026 | [Engineering Management Series #2 — Scaling AI in Engineering Organizations: Lessons from the Field — Tech in Cube, Istanbul](https://oobeya.io/events/engineering-management-series-2-scaling-ai) | Opening talk | — |
+| December 9, 2026 | [Engineering Management Series #2 — Scaling AI in Engineering Organizations: Lessons from the Field — Tech in Cube, Istanbul](https://oobeya.io/events/engineering-management-series-2-scaling-ai) | Opening talk | [Highlights video](https://oobeya.io/assets/img/events/engineering-management-series-2/series-2-recap.mp4) |
 | October 8, 2026 | [Akbank Teknoloji — Pulse: Agility and Quality Day — Software Productivity in the AI Era](https://www.linkedin.com/posts/akbankteknoloji_akbankteknolojininfark%C4%B1-activity-7518676713883598848-4F5G) | Speaker | — |
 | October 7, 2026 | [Oobeya & Sonar — From AI-Generated Code to Trusted Code](https://oobeya.io/events/sonarqube-server-2026-5-ai-coding-workflow) | Speaker | [Video](https://www.youtube.com/watch?v=Gb2r1uot7ew) |
 | July 8, 2026 | [Blamely by Oobeya Launch](https://oobeya.io/events/ai-coding-attribution-blamely-oobeya) | Speaker | [Video](https://www.youtube.com/watch?v=OifkmwXWoog) |

@@ -26,6 +26,7 @@ export const recentEvents: HomeEvent[] = [
     },
     role: { tr: 'Açılış konuşması', en: 'Opening talk' },
     url: 'https://oobeya.io/events/engineering-management-series-2-scaling-ai',
+    video: 'https://oobeya.io/assets/img/events/engineering-management-series-2/series-2-recap.mp4',
   },
   {
     date: '2026-10-08',
