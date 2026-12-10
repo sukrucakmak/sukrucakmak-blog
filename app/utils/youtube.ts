@@ -15,7 +15,7 @@ export function youtubeId(url: string | null | undefined): string | null {
   else if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
     id = u.pathname === '/watch'
       ? u.searchParams.get('v')
-      : u.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)/)?.[1] ?? null
+      : /^\/(?:embed|shorts|live)\/([^/]+)/.exec(u.pathname)?.[1] ?? null
   }
   return id && /^[\w-]{11}$/.test(id) ? id : null
 }
