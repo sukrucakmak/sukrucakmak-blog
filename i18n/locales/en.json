@@ -78,7 +78,8 @@
   "video": {
     "play": "Play video: {title}",
     "nowPlaying": "Now playing",
-    "hint": "Pick a video from the table; it plays right here."
+    "hint": "Pick a video from the list; it plays right here.",
+    "watchOnYoutube": "Watch on YouTube"
   },
   "error": {
     "notFoundTitle": "404 — Page not found",

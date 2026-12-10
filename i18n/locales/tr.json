@@ -78,7 +78,8 @@
   "video": {
     "play": "Videoyu oynat: {title}",
     "nowPlaying": "Şimdi oynatılıyor",
-    "hint": "Tablodan bir video seçin; burada oynatılır."
+    "hint": "Listeden bir video seçin; burada oynatılır.",
+    "watchOnYoutube": "YouTube'da izle"
   },
   "error": {
     "notFoundTitle": "404 — Sayfa bulunamadı",
